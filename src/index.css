@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+body{
+	background-color: oklch(27.4% 0.006 286.033);
+	color: white;
+}
+
+button{
+	cursor: pointer;
+}
