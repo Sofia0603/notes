@@ -1,30 +1,49 @@
+import { Check, X } from 'lucide-react';
+import { useState } from 'react';
+import { useNotesStore } from '../../store/useNotesStore';
+
 interface Props {
-  note: Note;
-  selectedNoteText: string;
-  setSelectedNoteText: (text: string) => void;
-  onSave: () => void;
+  notes: string[];
+  selectedId: string;
+  setIsOpen: () => void;
 }
 
-export function NotesDetailModal({
-  selectedNoteText,
-  setSelectedNoteText,
-  onSave,
-}: Props) {
+export function NotesDetailModal({ notes, selectedId, setIsOpen }: Props) {
+  const selectedNote = notes.find((item) => item.id === selectedId);
+  const changeNote = useNotesStore((state) => state.changeNote);
 
+  const [value, setValue] = useState(selectedNote.title);
 
+  const handlerChangeNote = () => {
+    changeNote(value, selectedNote.id);
+    setIsOpen(false);
+  };
 
   return (
-    <div className="absolute top-1 left-1 right-1 bottom-1 bg-zinc-800 rounded-lg p-5 ">
-      <button onClick={onSave} className="p-2 bg-black">
-        Сохранить
-      </button>
+    <div className="p-5 ">
+      <div className="flex items-center justify-between w-full border-b border-b-zinc-500">
+        <div>Заметка</div>
+        <div>
+          <button
+            className="p-2 transition hover:opacity-30"
+            onClick={() => handlerChangeNote()}
+          >
+            <Check />
+          </button>
+          <button className="p-2 transition hover:opacity-30"
+            onClick={() => setIsOpen(false)}
+          >
+            <X />
+          </button>
+        </div>
+      </div>
 
       <textarea
         name=""
         id=""
-        className="w-full h-full resize-none outline-0"
-        value={selectedNoteText}
-        onChange={(e) => setSelectedNoteText(e.target.value)}
+        className="w-full h-full resize-none outline-0 mt-10"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
       ></textarea>
     </div>
   );

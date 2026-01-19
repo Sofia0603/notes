@@ -12,7 +12,7 @@ interface Props {
 export function NoteItem({ note, index, setIsOpen, setSelectedId }: Props) {
   const removeNote = useNotesStore((state) => state.removeNote);
 
-  const date = new Date(note.createdAt).toLocaleDateString();
+  const date = new Date(note.createdAt).toLocaleString();
 
   return (
     <button
